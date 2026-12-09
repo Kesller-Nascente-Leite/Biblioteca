@@ -13,4 +13,6 @@ public interface ReaderRepository extends JpaRepository<Reader, Long> {
     List<Reader> findByNameContainingIgnoreCase(String name);
 
     boolean existsByEmail(String email);
+
+    boolean existsByCpf(String cpf);
 }
