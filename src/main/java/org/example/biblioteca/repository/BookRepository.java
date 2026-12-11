@@ -17,8 +17,6 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     List<Book> findByYearPublication(Integer year);
 
-    Page<Book> findAllBook(@NonNull Pageable pageable);
-
     // Mesma cooisa que faz a procura por titulo acima, mas com o JPQL
     /*
     @Query("SELECT b FROM Book b WHERE b.title LIKE %:title%")

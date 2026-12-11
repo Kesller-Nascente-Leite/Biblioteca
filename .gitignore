@@ -36,3 +36,6 @@ build/
 # DB
 src/main/resources/application.properties
 
+logs/
+*.log
+*.gz

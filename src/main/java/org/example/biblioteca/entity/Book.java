@@ -6,6 +6,7 @@ import org.example.biblioteca.common.BaseEntity;
 import org.example.biblioteca.exception.YearPublicationInvalidException;
 
 import java.time.Year;
+import java.util.HashSet;
 import java.util.Set;
 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = true)
@@ -29,12 +30,14 @@ public class Book extends BaseEntity {
     @Column(name = "year_publication")
     private Integer yearPublication;
 
-    @ManyToMany(mappedBy = "authors")
-    private Set<Author> authors;
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+    @ToString.Exclude
+    @Builder.Default
+    private Set<BookAuthor> bookAuthors = new HashSet<>();
 
     @PrePersist
-    public void year(){
-        if(this.yearPublication > Year.now().getValue()){
+    public void year() {
+        if (this.yearPublication != null && this.yearPublication > Year.now().getValue()) {
             throw new YearPublicationInvalidException("Ano de publicação inválido");
         }
     }
